@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishaan Chunduri · Engineering Digital Portfolio v1</title>
+
+  <!-- Inline SVG Favicon: IC Engineering Monogram -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%230284C7' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='26' letter-spacing='-1'%3EIC%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F172A',
+            eng: '#0284C7',
+            engDark: '#0369A1',
+            engLight: '#E0F2FE',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle blueprint grid for hero background */
+    .bg-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    }
+
+    /* Smooth tab panel entrance */
+    .tab-panel {
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Active tab underline styling */
+    .tab-btn[aria-selected="true"] {
+      color: #0284C7;
+      border-bottom-color: #0284C7;
+      background-color: #F0F9FF;
+    }
+
+    /* Print stylesheet: outputs a crisp 1-page resume */
+    @media print {
+      @page {
+        margin: 0.45in;
+        size: letter;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      header, footer, .no-print, #tab-home, #tab-projects, #tab-case-study, #tab-goals {
+        display: none !important;
+      }
+      #tab-resume {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #resume-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased min-h-screen flex flex-col selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- ==================== STICKY HEADER & TAB NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Top Brand Row -->
+      <div class="h-14 sm:h-16 flex items-center justify-between gap-4">
+        <button type="button" data-tab-target="home" class="flex items-center gap-3 text-left group focus:outline-none">
+          <span class="w-9 h-9 rounded-xl bg-navy text-white border-2 border-eng flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm group-hover:scale-105 transition-transform">
+            IC
+          </span>
+          <span class="leading-tight">
+            <span class="block font-bold text-navy text-sm sm:text-base">Ishaan Chunduri</span>
+            <span class="block font-mono text-[11px] text-slate-500">AVHS · POE Period 1 · Portfolio v1</span>
+          </span>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] text-slate-500 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Pleasanton, CA · Engineering v1
+        </div>
+      </div>
+
+      <!-- Tab Bar (Scrollable on narrow mobile screens) -->
+      <nav role="tablist" aria-label="Portfolio sections" class="flex items-center gap-1 overflow-x-auto -mb-px no-scrollbar">
+        <button type="button" role="tab" id="tab-btn-home" aria-controls="tab-home" aria-selected="true" data-tab-target="home"
+          class="tab-btn shrink-0 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 border-b-2 border-transparent hover:text-navy hover:bg-slate-50 rounded-t-lg transition-colors">
+          Home / About Me
+        </button>
+        <button type="button" role="tab" id="tab-btn-resume" aria-controls="tab-resume" aria-selected="false" data-tab-target="resume"
+          class="tab-btn shrink-0 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 border-b-2 border-transparent hover:text-navy hover:bg-slate-50 rounded-t-lg transition-colors">
+          Resume
+        </button>
+        <button type="button" role="tab" id="tab-btn-projects" aria-controls="tab-projects" aria-selected="false" data-tab-target="projects"
+          class="tab-btn shrink-0 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 border-b-2 border-transparent hover:text-navy hover:bg-slate-50 rounded-t-lg transition-colors">
+          Projects (5)
+        </button>
+        <button type="button" role="tab" id="tab-btn-case-study" aria-controls="tab-case-study" aria-selected="false" data-tab-target="case-study"
+          class="tab-btn shrink-0 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 border-b-2 border-transparent hover:text-navy hover:bg-slate-50 rounded-t-lg transition-colors">
+          Featured Case Study
+        </button>
+        <button type="button" role="tab" id="tab-btn-goals" aria-controls="tab-goals" aria-selected="false" data-tab-target="goals"
+          class="tab-btn shrink-0 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 border-b-2 border-transparent hover:text-navy hover:bg-slate-50 rounded-t-lg transition-colors">
+          Goals
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1">
+
+    <!-- ==================== TAB 1: HOME / ABOUT ME ==================== -->
+    <section id="tab-home" role="tabpanel" aria-labelledby="tab-btn-home" class="tab-panel">
+      <div class="bg-white bg-grid border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+          <div class="flex flex-col md:flex-row md:items-center gap-8 lg:gap-12">
+            <!-- Stylized IC Engineering Monogram Badge -->
+            <div class="shrink-0">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-navy border-4 border-eng shadow-lg flex flex-col items-center justify-center text-white">
+                <span class="font-extrabold text-4xl sm:text-5xl tracking-tight leading-none">IC</span>
+                <span class="font-mono text-[10px] text-sky-300 tracking-widest mt-1">AVHS · P1</span>
+              </div>
+            </div>
+
+            <!-- Intro Copy -->
+            <div class="flex-1 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-engLight text-engDark font-mono text-xs font-semibold border border-sky-200 mb-4">
+                <span class="w-2 h-2 rounded-full bg-eng"></span>
+                Principles of Engineering (POE) · Period 1 · Amador Valley High School
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight">
+                Ishaan Chunduri
+              </h1>
+
+              <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+                I’m a high school engineering student at Amador Valley High School transitioning from Introduction to Engineering Design (IED) and Computer-Aided Design (CAD) into Principles of Engineering (POE). I like building real hardware, figuring out why a mechanism jams or drifts when it breaks, and testing designs with real numbers instead of guessing.
+              </p>
+
+              <!-- Strengths & Interests Chips -->
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">VEX Robotics Prototyping</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">Gear Trains &amp; Torque</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">Python &amp; C++ Control Code</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">Custom PC Building</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">Data Analysis</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">VR/3D Systems (Unity)</span>
+              </div>
+
+              <!-- CTA Buttons -->
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <button type="button" data-tab-target="case-study" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-eng hover:bg-engDark text-white font-semibold text-sm shadow-sm transition-colors">
+                  Featured Case Study: Rough Terrain Tractor
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" data-tab-target="projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
+                  Browse All 5 Projects
+                </button>
+                <button type="button" data-tab-target="resume" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-colors">
+                  View Resume
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- At-a-Glance Snapshot (3 Stat Cards) -->
+          <div class="mt-12 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+              <div class="font-mono text-3xl font-bold text-navy">5</div>
+              <div class="text-sm font-medium text-slate-700 mt-1">POE / Engineering Projects</div>
+              <div class="text-xs text-slate-500 mt-0.5">Builds, teardowns &amp; software-hardware systems</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+              <div class="font-mono text-3xl font-bold text-eng">2.5:1</div>
+              <div class="text-sm font-medium text-slate-700 mt-1">Gear Ratio Featured Build</div>
+              <div class="text-xs text-slate-500 mt-0.5">24T driver to 60T driven direct mesh</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+              <div class="font-mono text-3xl font-bold text-navy">15.2 <span class="text-lg font-semibold text-slate-500">cm/s</span></div>
+              <div class="text-sm font-medium text-slate-700 mt-1">Measured Ground Speed</div>
+              <div class="text-xs text-slate-500 mt-0.5">Within 3% of 15.3 cm/s predicted speed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Portfolio Map -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <h2 class="text-lg font-bold text-navy mb-4">Quick Guide to This Portfolio</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button type="button" data-tab-target="resume" class="text-left bg-white border border-slate-200 hover:border-eng rounded-xl p-4 transition-colors">
+            <div class="font-mono text-xs text-eng font-bold">TAB 02</div>
+            <div class="font-bold text-navy mt-1">Resume</div>
+            <p class="text-xs text-slate-600 mt-1">Readable on-page resume plus downloadable <code class="font-mono">resume.pdf</code>.</p>
+          </button>
+          <button type="button" data-tab-target="projects" class="text-left bg-white border border-slate-200 hover:border-eng rounded-xl p-4 transition-colors">
+            <div class="font-mono text-xs text-eng font-bold">TAB 03</div>
+            <div class="font-bold text-navy mt-1">Projects (5)</div>
+            <p class="text-xs text-slate-600 mt-1">Photos, captions, summaries, and skills from Semester 1.</p>
+          </button>
+          <button type="button" data-tab-target="case-study" class="text-left bg-white border border-slate-200 hover:border-eng rounded-xl p-4 transition-colors">
+            <div class="font-mono text-xs text-eng font-bold">TAB 04</div>
+            <div class="font-bold text-navy mt-1">Featured Case Study</div>
+            <p class="text-xs text-slate-600 mt-1">Deep dive on the Rough Terrain Tractor with data &amp; chart.</p>
+          </button>
+          <button type="button" data-tab-target="goals" class="text-left bg-white border border-slate-200 hover:border-eng rounded-xl p-4 transition-colors">
+            <div class="font-mono text-xs text-eng font-bold">TAB 05</div>
+            <div class="font-bold text-navy mt-1">Goals</div>
+            <p class="text-xs text-slate-600 mt-1">Engineering paths I’m exploring and targets by May (v2).</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: RESUME ==================== -->
+    <section id="tab-resume" role="tabpanel" aria-labelledby="tab-btn-resume" class="tab-panel hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <!-- Action Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 no-print">
+          <div>
+            <p class="font-mono text-xs font-semibold text-eng uppercase tracking-wider">On-Page &amp; Print-Ready</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-0.5">Resume</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="resume.pdf" download class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-eng hover:bg-engDark text-white font-semibold text-sm shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              Download resume.pdf
+            </a>
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+              </svg>
+              Print / Save as PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Readable Resume Sheet -->
+        <div id="resume-sheet" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-10 space-y-6">
+          <div class="border-b-2 border-navy pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">Ishaan Chunduri</h3>
+              <p class="text-sm text-slate-600 mt-1">Pleasanton, CA · Amador Valley High School</p>
+            </div>
+            <div class="font-mono text-xs text-slate-500">
+              Principles of Engineering (POE) · Period 1
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="print-avoid-break">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-eng mb-2">Education</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong class="text-navy">Amador Valley High School</strong> — Pleasanton, CA<br />
+              Relevant Coursework: Principles of Engineering (POE), Introduction to Engineering Design (IED), Java Programming, Precalculus, Chemistry, AP World History.
+            </p>
+          </div>
+
+          <!-- Engineering & Technical Skills -->
+          <div class="print-avoid-break">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-eng mb-2">Engineering &amp; Technical Skills</h4>
+            <ul class="space-y-1.5 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+              <li><strong class="text-navy">Computer-Aided Design (CAD) &amp; Fabrication:</strong> Rapid prototyping, VEX V5 fabrication, steel C-channel framing, gear ratios &amp; torque calculations, axle stabilization.</li>
+              <li><strong class="text-navy">Testing &amp; Data Analysis:</strong> Multi-trial experimental design, Google Sheets formula auditing, VEX V5 Brain telemetry (RPM, power, torque), error analysis.</li>
+              <li><strong class="text-navy">Programming &amp; Simulation:</strong> Python (5-stage CPU pipeline simulator), C++ / VEXcode (sensor slowdown logic), Java (arrays &amp; strings), Unity (C# basics, WebSocket streaming).</li>
+              <li><strong class="text-navy">Hardware &amp; Troubleshooting:</strong> Custom PC hardware assembly &amp; BIOS troubleshooting.</li>
+              <li><strong class="text-navy">Documentation &amp; Teamwork:</strong> Technical documentation, engineering slide decks, role ownership, peer testing, and AI-assisted workflow verification.</li>
+            </ul>
+          </div>
+
+          <!-- Selected Project Experience -->
+          <div class="print-avoid-break">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-eng mb-2">Selected Project Experience</h4>
+            <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+              <li>
+                <strong class="text-navy">Rough Terrain Tractor — Team F1 (Chassis &amp; Drivetrain Lead):</strong> Built a 33 × 29 × 12 cm (3.2 kg) steel C-channel rear-wheel-drive VEX V5 tractor with a 24T:60T (2.5:1) single-stage gearbox. Measured 15.2 cm/s ground speed (within 3% of predicted) and finished 2nd out of 2 teams.
+              </li>
+              <li>
+                <strong class="text-navy">Mechanical Efficiency: Winch Retrofit Challenge (Designer, Tester, Slidedeck):</strong> Compared a bare axle vs. 6-inch winding wheel under light (3 wheels) and heavy (6 wheels) loads across 20 trials. Wheel lifted 13% faster (light) and 20% faster (heavy) while drawing 15–22% more power.
+              </li>
+              <li>
+                <strong class="text-navy">VEX Latch Design (Research &amp; Brainstorming):</strong> Designed and built a C-channel and gear/rack mechanical latch that secured and released two parts on command, completing 2/10 successful cycles and highlighting the need for tighter tolerances.
+              </li>
+              <li>
+                <strong class="text-navy">VEX Reverse Engineering (Analysis &amp; Teardown):</strong> Conducted visual, functional, and structural teardown of a broken 17 × 17 × 11 in (5 lb) pneumatic/hydraulic syringe mechanism with a scissor lift.
+              </li>
+              <li>
+                <strong class="text-navy">Silicon Explorer (Unity + Python CPU Pipeline Tour):</strong> Co-designed an interactive, walkable 5-stage CPU pipeline tour (chip package to transistor) powered by WebSocket live cycle streaming, grounded in Zen 1 and Visual6502 data.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PROJECTS (5 CARDS) ==================== -->
+    <section id="tab-projects" role="tabpanel" aria-labelledby="tab-btn-projects" class="tab-panel hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-xs font-semibold text-eng uppercase tracking-wider">Semester 1 · Build &amp; Test Log</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Projects</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
+              All five Principles of Engineering (POE) and engineering studio projects, with local photo slots, captions, and skills used.
+            </p>
+          </div>
+          <span class="font-mono text-xs text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+            5 / 5 Projects
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- PROJECT 1: Rough Terrain Tractor -->
+          <article class="bg-white rounded-2xl border-2 border-eng shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+            <figure class="bg-slate-100 border-b border-slate-200">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                <img src="tractor-final.jpg"
+                     alt="VEX-style engineering build with a metal channel frame, green wheels, and gear assembly."
+                     data-fallback-label="tractor-final.jpg"
+                     data-fallback-sub="Engineering build · Gear and wheel assembly"
+                     class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="px-3.5 py-2 font-mono text-[11px] text-slate-600 bg-slate-50 border-t border-slate-200 leading-snug">
+                Fig 1. Engineering build showing the assembled frame, wheels, and gear train.
+              </figcaption>
+            </figure>
+            <div class="p-5 flex-1 flex flex-col">
+              <span class="inline-flex w-fit items-center px-2 py-0.5 rounded bg-eng text-white font-mono text-[10px] font-bold uppercase tracking-wide mb-2">
+                ★ Featured Case Study
+              </span>
+              <h3 class="text-lg font-bold text-navy">Rough Terrain Tractor (Team F1)</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed flex-1">
+                Rear-wheel-drive VEX V5 tractor with a 24T:60T (2.5:1) single-stage gearbox and a 33 × 29 × 12 cm steel frame (3.2 kg). Built to cross speed bumps, a rock garden, and a log crossing in one full run.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">VEX V5</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Gear Ratios</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Chassis Framing</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Testing &amp; Data</span>
+              </div>
+              <button type="button" data-tab-target="case-study" class="mt-5 w-full py-2.5 rounded-xl bg-eng hover:bg-engDark text-white text-sm font-semibold transition-colors">
+                Open Featured Case Study →
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Winch Retrofit Challenge -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+            <figure class="bg-slate-100 border-b border-slate-200">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                <img src="winch-rig.jpg"
+                     alt="Vertical metal-frame engineering test rig with a suspended wheel load."
+                     data-fallback-label="winch-rig.jpg"
+                     data-fallback-sub="Engineering test rig · Suspended load"
+                     class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="px-3.5 py-2 font-mono text-[11px] text-slate-600 bg-slate-50 border-t border-slate-200 leading-snug">
+                Fig 2. Vertical test-rig assembly with a suspended wheel load.
+              </figcaption>
+            </figure>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-navy">Mechanical Efficiency: Winch Retrofit Challenge</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed flex-1">
+                Compared a bare axle vs. 6-inch winding wheel under light (3 wheels) and heavy (6 wheels) loads across 20 trials. The wheel lifted 13% faster (light) and 20% faster (heavy) while drawing 15–22% more power.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Experimental Testing</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Google Sheets</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Energy &amp; Power Math</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Slidedeck</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: VEX Latch Design -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+            <figure class="bg-slate-100 border-b border-slate-200">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                <img src="latch-test.jpg"
+                     alt="Metal channel mechanism with a green circular component on a workbench."
+                     data-fallback-label="latch-test.jpg"
+                     data-fallback-sub="Engineering prototype · Mechanism assembly"
+                     class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="px-3.5 py-2 font-mono text-[11px] text-slate-600 bg-slate-50 border-t border-slate-200 leading-snug">
+                Fig 3. Close-up of a metal-frame mechanism prototype on the workbench.
+              </figcaption>
+            </figure>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-navy">VEX Latch Design</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed flex-1">
+                Designed and built a C-channel and gear/rack mechanical latch that secured and released two parts on command. Completed 2/10 successful cycles reliably, highlighting the need for tighter tolerances and lighter parts.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Research &amp; Brainstorming</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Prototyping</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Cycle Testing</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: VEX Reverse Engineering (2 Photos) -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col md:col-span-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 border-b border-slate-200 bg-slate-100 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+              <figure>
+                <div class="aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                  <img src="reverse-eng.jpg"
+                       alt="Student assembling a perforated metal engineering frame at a workbench."
+                       data-fallback-label="reverse-eng.jpg"
+                       data-fallback-sub="Engineering build · Frame assembly"
+                       class="w-full h-full object-cover" />
+                </div>
+                <figcaption class="px-3.5 py-2 font-mono text-[11px] text-slate-600 bg-slate-50 border-t border-slate-200 leading-snug">
+                  Fig 4a. Hands-on assembly of a perforated metal-frame mechanism.
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                  <img src="reverse-eng-parts.jpg"
+                       alt="Engineering parts arranged on a workbench, including perforated plates, channels, and hardware."
+                       data-fallback-label="reverse-eng-parts.jpg"
+                       data-fallback-sub="Engineering parts · Workbench layout"
+                       class="w-full h-full object-cover" />
+                </div>
+                <figcaption class="px-3.5 py-2 font-mono text-[11px] text-slate-600 bg-slate-50 border-t border-slate-200 leading-snug">
+                  Fig 4b. Organized layout of metal plates, rails, and mechanical components.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-navy">VEX Reverse Engineering</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed flex-1">
+                Conducted visual, functional, and structural analysis of a broken 17 × 17 × 11 in (5 lb) pneumatic/hydraulic syringe mechanism with a scissor lift. Cataloged every part, traced input-to-output motion, and documented failure points.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Reverse Engineering</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Visual / Functional / Structural</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Teardown Analysis</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Technical Documentation</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 5: Silicon Explorer (no image slot) -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-navy">Silicon Explorer (Engineering Studio MVP)</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed flex-1">
+                Interactive, walkable Unity + Python 5-stage CPU pipeline tour (chip package to transistor) powered by WebSocket live cycle streaming, grounded in Zen 1 and Visual6502 data.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Python</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Unity (C#)</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">WebSocket</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Systems Architecture</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FEATURED CASE STUDY ==================== -->
+    <section id="tab-case-study" role="tabpanel" aria-labelledby="tab-btn-case-study" class="tab-panel hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <!-- Case Study Header -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-engLight text-engDark font-mono text-xs font-bold uppercase tracking-wider border border-sky-200">
+              Featured Case Study
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-3">
+              Rough Terrain Tractor — Team F1
+            </h2>
+            <p class="font-mono text-xs sm:text-sm text-slate-500 mt-2">
+              Team F1 (Ishaan Chunduri, Arnav M, Krishna S) · Period 1 · 33 × 29 × 12 cm · 3.2 kg · 2.5:1 Gear Ratio
+            </p>
+          </div>
+          <div class="bg-navy text-white px-4 py-3 rounded-xl font-mono text-xs sm:text-sm shrink-0">
+            <div class="text-sky-300 text-[10px] uppercase tracking-wider">Scoring Formula</div>
+            <div class="font-bold mt-0.5">Score = time × avg deviation</div>
+            <div class="text-slate-400 text-[10px]">Lowest score wins · 2nd / 2 teams</div>
+          </div>
+        </div>
+
+        <!-- 5 Deep-Dive Sections -->
+        <div class="mt-8 bg-white border border-slate-200 rounded-2xl shadow-sm divide-y divide-slate-200">
+          <!-- 1. Challenge & My Role -->
+          <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4">
+              <div class="font-mono text-xs font-bold text-eng uppercase tracking-wider">01 / Overview</div>
+              <h3 class="text-xl font-bold text-navy mt-1">Challenge &amp; My Role</h3>
+            </div>
+            <div class="lg:col-span-8 space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p>
+                <strong class="text-navy">The Challenge:</strong> Cross 3 zones—speed bumps, a rock garden, and a log crossing—in a single run. Score = time × average deviation from the centerline (lowest wins). A run ends at the finish, after 5 s with no progress, on a tip-over, or when leaving the lane.
+              </p>
+              <p>
+                <strong class="text-navy">My Role — Chassis &amp; Drivetrain Lead:</strong> Built the square steel C-channel/angle frame (33 × 29 × 12 cm, 3.2 kg) with rear-wheel-drive 12 cm traction wheels. When chassis joints loosened under vibration, I reinforced them with additional C-channels and stabilized axles using rubber shaft collars.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. Engineering Concepts -->
+          <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4">
+              <div class="font-mono text-xs font-bold text-eng uppercase tracking-wider">02 / Mechanics</div>
+              <h3 class="text-xl font-bold text-navy mt-1">Engineering Concepts</h3>
+            </div>
+            <div class="lg:col-span-8 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <div class="font-mono text-xs text-engDark font-bold">GEAR RATIO</div>
+                  <div class="font-mono text-xl font-bold text-navy mt-1">R = 60 ÷ 24 = 2.5:1</div>
+                  <p class="text-xs text-slate-600 mt-1.5">Single-stage reduction on top of a 200 RPM (18:1) V5 motor cartridge. Direct mesh reverses rotation direction with no idlers.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <div class="font-mono text-xs text-engDark font-bold">TORQUE VS. SPEED</div>
+                  <div class="font-mono text-xl font-bold text-navy mt-1">~3.7 N·m Ideal</div>
+                  <p class="text-xs text-slate-600 mt-1.5">Ideal wheel torque ~3.7 N·m vs 1.47 N·m at the motor; wheel speed drops from 60 RPM motor to 24 RPM wheel.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <div class="font-mono text-xs text-engDark font-bold">STABILITY &amp; DRIVE</div>
+                  <div class="font-mono text-xl font-bold text-navy mt-1">Rear-Wheel Drive</div>
+                  <p class="text-xs text-slate-600 mt-1.5">Rear-wheel drive places push directly over the weight, while the wide, low steel frame resists tipping on obstacles.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Evidence & Results -->
+          <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4">
+              <div class="font-mono text-xs font-bold text-eng uppercase tracking-wider">03 / Data &amp; Photos</div>
+              <h3 class="text-xl font-bold text-navy mt-1">Evidence &amp; Results</h3>
+              <p class="text-xs text-slate-500 mt-2">
+                Measured flat-ground speed: <span class="font-mono font-semibold text-navy">15.2 cm/s</span> vs. <span class="font-mono font-semibold text-navy">~15.3 cm/s</span> predicted (within 3%, minimal slip).
+              </p>
+            </div>
+            <div class="lg:col-span-8 space-y-6">
+              <!-- Two Build Photos -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <figure class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+                  <div class="aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                    <img src="tractor-chassis.jpg"
+                         alt="Side view of a metal-frame engineering build with wheels and mechanical components."
+                         data-fallback-label="tractor-chassis.jpg"
+                         data-fallback-sub="Engineering build · Side view"
+                         class="w-full h-full object-cover" />
+                  </div>
+                  <figcaption class="px-3 py-2 font-mono text-[11px] text-slate-600 leading-snug">
+                    Side view of the assembled metal-frame engineering build.
+                  </figcaption>
+                </figure>
+                <figure class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+                  <div class="aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                    <img src="tractor-final.jpg"
+                         alt="Engineering build with a metal channel frame, green wheels, and gear assembly."
+                         data-fallback-label="tractor-final.jpg"
+                         data-fallback-sub="Engineering build · Gear and wheel assembly"
+                         class="w-full h-full object-cover" />
+                  </div>
+                  <figcaption class="px-3 py-2 font-mono text-[11px] text-slate-600 leading-snug">
+                    Close-up of the assembled engineering build, including its wheels and gear train.
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Bar Chart: Wheels-Up vs Ground -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <h4 class="font-semibold text-sm text-navy">Wheels-Up vs. Ground Testing (Mean of 3 Trials)</h4>
+                  <div class="flex items-center gap-4 text-xs font-mono">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-navy inline-block"></span> Wheels Up</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-eng inline-block"></span> Ground</span>
+                  </div>
+                </div>
+                <svg viewBox="0 0 540 165" class="w-full h-auto" role="img" aria-label="Bar chart comparing Wheels-Up vs Ground Motor RPM, Power, and Torque">
+                  <line x1="50" y1="20" x2="520" y2="20" stroke="#E2E8F0" stroke-width="1"/>
+                  <line x1="50" y1="75" x2="520" y2="75" stroke="#E2E8F0" stroke-width="1"/>
+                  <line x1="50" y1="130" x2="520" y2="130" stroke="#94A3B8" stroke-width="1.5"/>
+
+                  <!-- Motor RPM: 60 vs 61 (max 75) -->
+                  <rect x="88" y="42" width="38" height="88" rx="4" fill="#0F172A"/>
+                  <text x="107" y="36" font-family="monospace" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">60</text>
+                  <rect x="132" y="40.5" width="38" height="89.5" rx="4" fill="#0284C7"/>
+                  <text x="151" y="34" font-family="monospace" font-size="11" font-weight="bold" fill="#0369A1" text-anchor="middle">61</text>
+                  <text x="129" y="150" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Motor RPM</text>
+
+                  <!-- Power W: 9.24 vs 9.32 (max 12) -->
+                  <rect x="248" y="45" width="38" height="85" rx="4" fill="#0F172A"/>
+                  <text x="267" y="39" font-family="monospace" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">9.24</text>
+                  <rect x="292" y="44.3" width="38" height="85.7" rx="4" fill="#0284C7"/>
+                  <text x="311" y="38" font-family="monospace" font-size="11" font-weight="bold" fill="#0369A1" text-anchor="middle">9.32</text>
+                  <text x="289" y="150" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Power (W)</text>
+
+                  <!-- Torque N·m: 1.47 vs 1.46 (max 2.0) -->
+                  <rect x="408" y="49" width="38" height="81" rx="4" fill="#0F172A"/>
+                  <text x="427" y="43" font-family="monospace" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">1.47</text>
+                  <rect x="452" y="49.6" width="38" height="80.4" rx="4" fill="#0284C7"/>
+                  <text x="471" y="43" font-family="monospace" font-size="11" font-weight="bold" fill="#0369A1" text-anchor="middle">1.46</text>
+                  <text x="449" y="150" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Torque (N·m)</text>
+                </svg>
+              </div>
+
+              <!-- Real Data Table -->
+              <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <thead class="bg-slate-100 text-navy font-mono text-[11px] uppercase tracking-wider border-b border-slate-200">
+                    <tr>
+                      <th class="px-4 py-2.5">Metric (Mean of 3 Trials)</th>
+                      <th class="px-4 py-2.5">Wheels Up</th>
+                      <th class="px-4 py-2.5">Ground</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white font-mono">
+                    <tr><td class="px-4 py-2.5 font-sans text-slate-700">Motor RPM</td><td class="px-4 py-2.5">60</td><td class="px-4 py-2.5 text-engDark font-semibold">61</td></tr>
+                    <tr><td class="px-4 py-2.5 font-sans text-slate-700">Power (W)</td><td class="px-4 py-2.5">9.24 W</td><td class="px-4 py-2.5 text-engDark font-semibold">9.32 W</td></tr>
+                    <tr><td class="px-4 py-2.5 font-sans text-slate-700">Torque (N·m)</td><td class="px-4 py-2.5">1.47 N·m</td><td class="px-4 py-2.5 text-engDark font-semibold">1.46 N·m</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Competition Results Table -->
+              <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <thead class="bg-slate-100 text-navy font-mono text-[11px] uppercase tracking-wider border-b border-slate-200">
+                    <tr>
+                      <th class="px-4 py-2.5">Run</th>
+                      <th class="px-4 py-2.5">Zones</th>
+                      <th class="px-4 py-2.5">Time</th>
+                      <th class="px-4 py-2.5">Status / Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="px-4 py-2.5 font-semibold text-navy">Practice 1</td>
+                      <td class="px-4 py-2.5 font-mono">1</td>
+                      <td class="px-4 py-2.5 font-mono">20 s</td>
+                      <td class="px-4 py-2.5 text-emerald-700 font-medium">Completed</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2.5 font-semibold text-navy">Practice 2</td>
+                      <td class="px-4 py-2.5 font-mono">1</td>
+                      <td class="px-4 py-2.5 font-mono">20 s</td>
+                      <td class="px-4 py-2.5 text-emerald-700 font-medium">Completed</td>
+                    </tr>
+                    <tr class="bg-sky-50/70">
+                      <td class="px-4 py-2.5 font-bold text-navy">Competition</td>
+                      <td class="px-4 py-2.5 font-mono font-bold">1</td>
+                      <td class="px-4 py-2.5 font-mono font-bold">22 s</td>
+                      <td class="px-4 py-2.5 text-slate-700">Completed, drifted off centerline · <strong>2nd of 2 teams</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Skills Built -->
+          <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4">
+              <div class="font-mono text-xs font-bold text-eng uppercase tracking-wider">04 / Toolkit</div>
+              <h3 class="text-xl font-bold text-navy mt-1">Skills Built</h3>
+            </div>
+            <div class="lg:col-span-8 flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">VEX V5 Fabrication</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">C-channel Framing</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">Gear Ratio &amp; Torque Math</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">V5 Brain Telemetry &amp; Testing</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">Ultrasonic Sensor &amp; Bumper Switch Integration</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">C++/VEXcode Collaboration</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">Technical Documentation</span>
+            </div>
+          </div>
+
+          <!-- 5. Impact & Next Time -->
+          <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4">
+              <div class="font-mono text-xs font-bold text-eng uppercase tracking-wider">05 / Reflection</div>
+              <h3 class="text-xl font-bold text-navy mt-1">Impact &amp; Next Time</h3>
+            </div>
+            <div class="lg:col-span-8 space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+                <strong class="block text-amber-900 mb-1">What happened</strong>
+                Because one motor drove both rear wheels on a shared axle, the bot couldn't steer to fix uneven grass slip and drifted off the centerline. At 3.2 kg and 15 cm/s, drift hurt our time × deviation score.
+              </div>
+              <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 text-sm text-slate-700">
+                <strong class="block text-navy mb-1">Next time</strong>
+                Add a second motor so each rear wheel is driven independently for sensor-guided steering, and test on ramps/sleds earlier instead of relying only on flat-ground runs.
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Report Links Row -->
+          <div class="p-6 sm:p-8 bg-slate-50 rounded-b-2xl">
+            <div class="font-mono text-xs font-bold text-navy uppercase tracking-wider mb-3">Full Report &amp; Slide Deck Links</div>
+            <div class="flex flex-wrap gap-2.5 text-xs font-semibold">
+              <a href="reports/rough-terrain-tractor.pptx" class="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-eng text-navy transition-colors">↗ Rough Terrain Tractor Deck</a>
+              <a href="reports/winch-retrofit.pptx" class="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-eng text-navy transition-colors">↗ Winch Retrofit Deck</a>
+              <a href="reports/latch-design.pptx" class="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-eng text-navy transition-colors">↗ Latch Design Deck</a>
+              <a href="reports/reverse-engineering.pptx" class="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-eng text-navy transition-colors">↗ Reverse Engineering Deck</a>
+              <a href="reports/silicon-explorer-mvp.pdf" class="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-eng text-navy transition-colors">↗ Silicon Explorer MVP Spec</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: GOALS ==================== -->
+    <section id="tab-goals" role="tabpanel" aria-labelledby="tab-btn-goals" class="tab-panel hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <p class="font-mono text-xs font-semibold text-eng uppercase tracking-wider">Looking Ahead</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Engineering Goals</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
+          Where I want to take my engineering skills next and what I plan to add for Portfolio v2 by May.
+        </p>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Fields -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div class="font-mono text-xs font-bold text-eng uppercase tracking-wider mb-3">01 · Fields Curious About</div>
+            <h3 class="text-lg font-bold text-navy">Engineering Disciplines</h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-slate-600 leading-relaxed list-disc pl-5">
+              <li><strong class="text-navy">Computer Engineering:</strong> Bridging hardware architecture and software systems.</li>
+              <li><strong class="text-navy">Electrical Engineering:</strong> Sensors, power, and embedded control circuits.</li>
+              <li><strong class="text-navy">Mechanical Systems &amp; Robotics:</strong> Drivetrains, mechanisms, and durable real-world builds.</li>
+            </ul>
+          </div>
+
+          <!-- College & Training -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div class="font-mono text-xs font-bold text-eng uppercase tracking-wider mb-3">02 · College &amp; Training</div>
+            <h3 class="text-lg font-bold text-navy">Pathways Ahead</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              Interested in a four-year university program in <strong class="text-navy">Computer or Mechanical Engineering</strong>, while continuing PLTW engineering coursework in high school and building hands-on hardware/software projects outside of class.
+            </p>
+          </div>
+
+          <!-- Target by May (POE v2) -->
+          <div class="bg-navy text-white border border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="font-mono text-xs font-bold text-sky-400 uppercase tracking-wider mb-3">03 · Target by May (POE v2)</div>
+            <h3 class="text-lg font-bold">One Specific Thing to Add</h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Add a documented, working prototype and case study for a <strong class="text-white">dual-motor steered robot</strong> (or Semester 2 POE project) alongside a completed, live-tested build of <strong class="text-white">Silicon Explorer</strong> with real measured frame-rate and trace-match numbers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ("How I Built This") ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="text-sm text-slate-600 leading-relaxed">
+          <strong class="text-navy font-mono text-xs uppercase tracking-wider">How I built this:</strong>
+          This site template (HTML/CSS/JS layout, responsive tabs, and chart markup) was created with AI assistance. I wrote/provided all project details, real test numbers, reflections, and exported slide photos, and verified every fact and link before publishing.
+        </p>
+        <p class="font-mono text-[11px] text-slate-400 mt-2">
+          Privacy note: No phone number or home address is included on this site.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-600 self-start md:self-center">
+        <button type="button" data-tab-target="home" class="hover:text-eng transition-colors">Home</button>
+        <button type="button" data-tab-target="resume" class="hover:text-eng transition-colors">Resume</button>
+        <button type="button" data-tab-target="projects" class="hover:text-eng transition-colors">Projects</button>
+        <button type="button" data-tab-target="case-study" class="hover:text-eng transition-colors">Case Study</button>
+        <button type="button" data-tab-target="goals" class="hover:text-eng transition-colors">Goals</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TAB SWITCHING & SVG FALLBACK SCRIPT ==================== -->
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('[role="tab"]');
+      const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+      const tabTriggers = document.querySelectorAll('[data-tab-target]');
+
+      function activateTab(tabId, scrollTop = true) {
+        tabButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-tab-target') === tabId;
+          btn.setAttribute('aria-selected', String(isMatch));
+        });
+
+        tabPanels.forEach((panel) => {
+          const isMatch = panel.id === 'tab-' + tabId;
+          panel.classList.toggle('hidden', !isMatch);
+        });
+
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      tabTriggers.forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-tab-target');
+          if (target) activateTab(target);
+        });
+      });
+
+      // Sleek inline SVG fallback for local images not yet dropped in the folder
+      document.querySelectorAll('img[data-fallback-label]').forEach((img) => {
+        img.addEventListener('error', function () {
+          if (this.dataset.fallbackApplied) return;
+          this.dataset.fallbackApplied = 'true';
+          const label = this.getAttribute('data-fallback-label') || 'image.jpg';
+          const sub = this.getAttribute('data-fallback-sub') || 'Drop image in same folder';
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+            <rect width="640" height="400" fill="#0F172A"/>
+            <rect x="20" y="20" width="600" height="360" rx="14" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="8 6"/>
+            <circle cx="320" cy="152" r="34" fill="#1E293B" stroke="#0284C7" stroke-width="2"/>
+            <path d="M304 162l10-12 8 9 7-8 9 11z" fill="#38BDF8"/>
+            <circle cx="312" cy="144" r="4" fill="#E0F2FE"/>
+            <text x="320" y="220" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20" font-weight="700">${label}</text>
+            <text x="320" y="250" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">${sub}</text>
+          </svg>`;
+          this.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }, { once: true });
+      });
+    })();
+  </script>
+</body>
+</html>
